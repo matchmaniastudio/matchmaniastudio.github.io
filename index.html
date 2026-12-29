@@ -3,41 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policies</title>
-<meta name="description" content="Privacy policies for mobile apps published by Matchmania Studio.">
+<title>Matchmania: match-3 puzzle game, coming soon to iOS and Android</title>
+<meta name="description" content="Matchmania is a colorful match-3 puzzle game. Swap tiles, set off big combos and clear each level's goals. Coming soon to iOS and Android.">
+<link rel="canonical" href="https://matchmaniastudio.github.io/">
+<link rel="icon" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<meta name="theme-color" content="#1b9bf5">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matchmaniastudio.github.io/">
+<meta property="og:title" content="Matchmania: a colorful match-3 puzzle game">
+<meta property="og:description" content="Swap tiles, set off big combos and clear each level's goals. Coming soon to iOS and Android.">
+<meta property="og:image" content="https://matchmaniastudio.github.io/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Matchmania logo and the words: a colorful match-3 puzzle game, coming soon to iOS and Android">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "VideoGame", "name": "Matchmania", "url": "https://matchmaniastudio.github.io/",
+ "image": "https://matchmaniastudio.github.io/media/share.jpg", "genre": "Match-3 puzzle", "gamePlatform": ["iOS", "Android"],
+ "description": "A colorful match-3 puzzle game.", "publisher": {"@type": "Organization", "name": "Matchmania Studio"},
+ "sameAs": ["https://www.facebook.com/matchmania.game", "https://www.instagram.com/matchmania.game/", "https://www.threads.com/@matchmania.game",
+            "https://www.tiktok.com/@matchmania.game", "https://www.youtube.com/@matchmaniagame"]}
+</script>
 <style>
-  :root { --bg:#fff; --fg:#1c1c1e; --muted:#5b5b60; --rule:#e2e2e6; --accent:#0b57d0; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#121214; --fg:#e8e8ea; --muted:#a1a1a8; --rule:#2c2c31; --accent:#8ab4f8; }
+  @font-face { font-family: Lilita; src: url(media/lilita-one.ttf); font-display: swap; }
+  :root { --ink: #0b2a6b; --deep: #06215c; --gold: #ffc21f; --wrap: 68rem; }
+  * { box-sizing: border-box; margin: 0; }
+  /* The page dives: light at the surface, dark at the bottom. */
+  html { background: var(--deep); }
+  body { background: linear-gradient(#35b4ff, #0f78ea 38rem, #0a4fb8 72%, var(--deep)); color: #fff; overflow-x: hidden;
+         font: 1.125rem/1.55 ui-rounded, "SF Pro Rounded", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1, h2, h3, .soon { font-family: Lilita, "Arial Black", sans-serif; font-weight: 400; line-height: 1.08; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 6.4vw, 4.4rem); }
+  h2 { font-size: clamp(2rem, 4.6vw, 3rem); }
+  h3 { font-size: 1.5rem; }
+  h1 span { white-space: nowrap; }
+  h1, h2 { text-shadow: 0 3px 0 var(--ink); }
+  a { color: inherit; }
+  a:focus-visible, video:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
+  img { display: block; max-width: 100%; height: auto; }
+  header, section, footer { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+
+  header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem 4rem; padding-block: clamp(2.5rem, 7vw, 6rem) 3rem; }
+  .logo { width: clamp(9rem, 17vw, 13rem); margin-bottom: 1.75rem; }
+  header p { max-width: 32rem; margin-top: 1rem; font-size: 1.25rem; }
+  .soon { display: inline-block; margin-top: 1.75rem; padding: .75rem 1.4rem .85rem; border-radius: 1.1rem; background: var(--gold); color: var(--ink);
+          font-size: 1.35rem; box-shadow: 0 5px 0 #c98500; }
+  .film { position: relative; }
+  .film video { display: block; width: min(21rem, 78vw); height: auto; aspect-ratio: 9/16; border-radius: 2rem; border: 6px solid #fff; background: #0a5fd0;
+                box-shadow: 0 24px 60px rgb(6 33 92 / .5); }
+  .film img { position: absolute; width: 6rem; pointer-events: none; animation: drift 6s ease-in-out infinite alternate; }
+  .film .fish { left: -3.6rem; top: 14%; }
+  .film .star { right: -2.6rem; bottom: 12%; width: 5.5rem; animation-delay: -3s; }
+  @keyframes drift { to { transform: translateY(-14px) rotate(5deg); } }
+
+  .play { padding-block: 4rem 1rem; }
+  .play ul { list-style: none; padding: 0; margin-top: 2.25rem; display: grid; gap: 2.25rem 3rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .play li img { width: 5.5rem; height: 5.5rem; object-fit: contain; margin-bottom: .9rem; }
+  .play li p { margin-top: .4rem; max-width: 24rem; }
+
+  .follow { padding-block: 5rem; }
+  .follow p { margin-top: .75rem; max-width: 34rem; }
+  .follow div { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .follow a { padding: .75rem 1.3rem; border-radius: 1rem; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none;
+              box-shadow: 0 4px 0 rgb(6 33 92 / .55); transition: transform .12s, box-shadow .12s; }
+  .follow a:hover { transform: translateY(2px); box-shadow: 0 2px 0 rgb(6 33 92 / .55); }
+
+  footer { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; padding-block: 1.75rem 2.5rem; font-size: 1rem; color: #cfe3ff; }
+  footer span { margin-right: auto; }
+
+  @media (max-width: 52rem) {
+    header { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 2.5rem; }
+    .logo { margin-inline: auto; }
+    header p { margin-inline: auto; }
+    .film .fish { left: -1.6rem; width: 4.8rem; }
+    .film .star { right: -1.5rem; width: 4.6rem; }
+    .play { padding-top: 2.5rem; }
+    footer span { width: 100%; }
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 3rem 1.15rem;
-    background: var(--bg); color: var(--fg);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  main { max-width: 40rem; margin: 0 auto; }
-  h1 { font-size: 1.6rem; margin: 0 0 .6rem; }
-  a { color: var(--accent); }
-  ul { list-style: none; padding: 0; margin: 1.8rem 0; }
-  li { border-top: 1px solid var(--rule); }
-  li:last-child { border-bottom: 1px solid var(--rule); }
-  li a { display: block; padding: 1rem .2rem; text-decoration: none; font-weight: 600; }
-  li a:hover { text-decoration: underline; }
-  li span { display: block; color: var(--muted); font-size: .93rem; font-weight: 400; margin-top: .15rem; }
-  footer { color: var(--muted); font-size: .93rem; }
+  @media (prefers-reduced-motion: reduce) { .film img { animation: none; } .follow a { transition: none; } }
 </style>
 </head>
 <body>
+<header>
+  <div>
+    <img class="logo" src="media/logo.webp" width="480" height="480" alt="Matchmania">
+    <h1>A colorful <span>match-3</span> puzzle game</h1>
+    <p>Swap tiles, set off big combos and reach the goal before your moves run out.</p>
+    <div class="soon">Coming soon to iOS and Android</div>
+  </div>
+  <div class="film">
+    <video controls playsinline preload="none" poster="media/ocean-match.jpg" width="720" height="1280" aria-label="Real gameplay from Ocean Match, the first world">
+      <source src="media/ocean-match.mp4" type="video/mp4">
+    </video>
+    <img class="fish" src="media/fish.webp" alt="">
+    <img class="star" src="media/starfish.webp" alt="">
+  </div>
+</header>
 <main>
-  <h1>Privacy Policies</h1>
-  <p>Privacy policies for mobile apps published by Matchmania Studio.</p>
-  <ul>
-    <li><a href="privacy/matchmania/">Matchmania<span>Match-3 arcade game — Android, iOS</span></a></li>
-  </ul>
-  <footer>
-    <p>Contact: <a href="mailto:matchmania.studio@gmail.com">matchmania.studio@gmail.com</a></p>
-  </footer>
+  <section class="play">
+    <h2>Dive into Ocean Match</h2>
+    <ul>
+      <li><img src="media/crab.webp" alt=""><h3>Match three or more</h3><p>Swap two neighbours to line up crabs, fish and starfish.</p></li>
+      <li><img src="media/color-bomb.webp" alt=""><h3>Set off combos</h3><p>The color bomb clears every tile of one kind, and falling tiles can start new matches.</p></li>
+      <li><img src="media/tnt.webp" alt=""><h3>Beat the goal</h3><p>Every level has its own goals and a limited number of moves. Some are hard on purpose.</p></li>
+    </ul>
+  </section>
+  <section class="follow">
+    <h2>Follow the game</h2>
+    <p>See gameplay, tricky puzzles and news, and be there when Matchmania comes out.</p>
+    <div>
+      <a href="https://www.instagram.com/matchmania.game/">Instagram</a>
+      <a href="https://www.tiktok.com/@matchmania.game">TikTok</a>
+      <a href="https://www.youtube.com/@matchmaniagame">YouTube</a>
+      <a href="https://www.facebook.com/matchmania.game">Facebook</a>
+      <a href="https://www.threads.com/@matchmania.game">Threads</a>
+    </div>
+  </section>
 </main>
+<footer>
+  <span>Matchmania Studio</span>
+  <a href="privacy/matchmania/">Privacy policy</a>
+  <a href="privacy/matchmania/delete-account/">Delete account</a>
+  <a href="mailto:matchmania.studio@gmail.com">matchmania.studio@gmail.com</a>
+</footer>
 </body>
 </html>
